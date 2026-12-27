@@ -51,7 +51,7 @@ object SiteSplitRouteCalculator {
             baseConfig.peers.map { peer ->
                 val rawAllowed =
                     if (!peer.disallowedIPs.isNullOrBlank()) {
-                        peer.effectiveAllowedIPs
+                        peer.effectiveAllowedIPs ?: peer.allowedIPs ?: "0.0.0.0/0, ::/0"
                     } else {
                         peer.allowedIPs ?: "0.0.0.0/0, ::/0"
                     }
